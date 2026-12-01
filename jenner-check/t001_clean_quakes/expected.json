@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T10:10:00Z",
+  "_captured_run_id": "r_16be32001c0947a684bccce532553d83",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Processing inline DATALINES (12 lines)",
+    "NOTE: The data set WORK.QUAKES has 12 observations and 8 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

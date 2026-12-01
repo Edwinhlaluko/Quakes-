@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T10:10:00Z",
+  "_captured_run_id": "r_3a8f06a729374909abcbf622e5d7a6fd",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Processing inline DATALINES (12 lines)",
+    "NOTE: The data set WORK.QUAKES has 12 observations and 8 variables.",
+    "NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

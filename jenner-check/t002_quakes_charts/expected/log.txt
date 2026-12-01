@@ -1,0 +1,61 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock rows with the QUAKES.csv column shape (the csv itself is not in the repo) */
+5          data quakes;
+6          	infile datalines dlm=',' dsd truncover;
+7          	input id Latitude Longitude Depth Magnitude dNearestStation RootMeanSquareTime Type :$12.;
+8          datalines;
+21         ;
+22         run;
+NOTE: DATA WORK.QUAKES
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set WORK.QUAKES has 12 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+23
+24
+25         title 'Number and types of quakes in the region';
+26         proc sgplot data = WORK.QUAKES;
+27         	vbar type/
+28         	stat=sum
+29         	fillattrs= (color  = blue)
+30         	datalabel
+31         	nooutline
+32         	barwidth=0.5;
+33         run;
+NOTE: PROC SGPLOT data=WORK.QUAKES
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+34
+35         title 'Histogram showing count of magnitude';
+36         proc sgplot data=WORK.QUAKES;
+37         	histogram Magnitude / scale=count;
+38         	yaxis grid;
+39         run;
+NOTE: PROC SGPLOT data=WORK.QUAKES
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+40
+41         title 'Histogram of depth';
+42         proc sgplot data=WORK.QUAKES;
+43         	histogram Depth /;
+44         	yaxis grid;
+45         run;
+NOTE: PROC SGPLOT data=WORK.QUAKES
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+46
+47         title 'The depths with the highest magnitudes';
+48         proc sgplot data=WORK.QUAKES;
+49         	where magnitude >4;
+50         	heatmap x=Depth y=Magnitude / name='HeatMap';
+51         	gradlegend 'HeatMap';
+52         run;
+NOTE: PROC SGPLOT data=WORK.QUAKES
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
