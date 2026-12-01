@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_quakes_charts",
+  "source_file": "Quakes.sas",
+  "source_blob_sha": "406a46e5146685286b36e2ce63d4602595b79a71",
+  "source_commit": "b59a9da5dcc2ee4bdea5fcdd50e840d51eeb6ce2",
+  "notes": "PROC SGPLOT vbar, two histograms and heatmap from Quakes.sas on the same 12-row mock data in place of the csv import"
+}
